@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-21">
+<meta name="description" content="Sixty yes/no facts about the text, four small models, and three tests for each fact: is it stored in one unit, is it stored at all, and does the model use it?">
+
+<title>What does a character-level RNN keep track of? – ml-journal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-81fce9379a94090c3a2b77b420d51d7c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">ml-journal</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../experiments/index.html"> 
+<span class="menu-text">Experiments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../blog/index.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../notes.html"> 
+<span class="menu-text">Notebooks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../resources.html"> 
+<span class="menu-text">Learning resources</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/pradhuman2022/ml-journal"> <i class="bi bi-github" role="img" aria-label="The ml-journal repository on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-models" id="toc-the-models" class="nav-link active" data-scroll-target="#the-models">The models</a></li>
+  <li><a href="#one-unit-as-an-example" id="toc-one-unit-as-an-example" class="nav-link" data-scroll-target="#one-unit-as-an-example">One unit, as an example</a></li>
+  <li><a href="#how-i-tested-it" id="toc-how-i-tested-it" class="nav-link" data-scroll-target="#how-i-tested-it">How I tested it</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#near-facts-are-tracked-far-facts-are-not" id="toc-near-facts-are-tracked-far-facts-are-not" class="nav-link" data-scroll-target="#near-facts-are-tracked-far-facts-are-not">Near facts are tracked, far facts are not</a></li>
+  <li><a href="#tracked-is-not-the-same-as-used" id="toc-tracked-is-not-the-same-as-used" class="nav-link" data-scroll-target="#tracked-is-not-the-same-as-used">Tracked is not the same as used</a></li>
+  <li><a href="#attention-easier-to-read-out-not-more-useful" id="toc-attention-easier-to-read-out-not-more-useful" class="nav-link" data-scroll-target="#attention-easier-to-read-out-not-more-useful">Attention: easier to read out, not more useful</a></li>
+  <li><a href="#names-and-grammar" id="toc-names-and-grammar" class="nav-link" data-scroll-target="#names-and-grammar">Names and grammar</a></li>
+  </ul></li>
+  <li><a href="#limits" id="toc-limits" class="nav-link" data-scroll-target="#limits">Limits</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">What does a character-level RNN keep track of?</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">interpretability</div>
+    <div class="quarto-category">RNN</div>
+    <div class="quarto-category">attention</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Sixty yes/no facts about the text, four small models, and three tests for each fact: is it stored in one unit, is it stored at all, and does the model use it?
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 21, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout-finding">
+<p><strong>What I found</strong></p>
+<ul>
+<li><strong>Near facts are tracked, far ones are not.</strong> Of 59 facts about the text, 37 can be read from a single hidden unit and 11 more from one layer taken together. The 6 that cannot be read are all long-range, such as how far into the line the model is.</li>
+<li><strong>Tracked is not the same as used.</strong> Forcing the best single unit changes the model’s predictions for only 7 facts. Another 10 need five units forced together.</li>
+<li><strong>Grammar follows the same pattern.</strong> All four models get 49 of 49 neighbouring-word pairs right (“Thou art”, “He is”) and are at chance when the subject is 20 or more letters back.</li>
+<li><strong>Attention makes far facts easier to read out, but not more useful.</strong> The loss at those positions does not move.</li>
+</ul>
+</div>
+<section id="the-models" class="level2">
+<h2 class="anchored" data-anchor-id="the-models">The models</h2>
+<p>Four character-level models, written from scratch in PyTorch and trained on Tiny Shakespeare. The code is in the <a href="../notes/smol-rnn.html">smol-rnn notebook</a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>What it is</th>
+<th>Parameters</th>
+<th>Validation loss</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Plain RNN</td>
+<td>4 RNN layers, 100 units each</td>
+<td>82,245</td>
+<td>1.613</td>
+</tr>
+<tr class="even">
+<td>1 head</td>
+<td>the same, with one attention head after the last layer</td>
+<td>122,345</td>
+<td>1.612</td>
+</tr>
+<tr class="odd">
+<td>4 heads</td>
+<td>the same, with four attention heads after the last layer</td>
+<td>122,345</td>
+<td>1.604</td>
+</tr>
+<tr class="even">
+<td>V2</td>
+<td>200 units per layer, four attention heads after every layer</td>
+<td>951,625</td>
+<td>1.592</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="one-unit-as-an-example" class="level2">
+<h2 class="anchored" data-anchor-id="one-unit-as-an-example">One unit, as an example</h2>
+<div class="unit-view" role="img" aria-label="A passage of Shakespeare with each letter coloured by one hidden unit: red inside lines, blue at each line end."><span title="+1.00" style="background:rgba(220,50,47,1.00)">P</span><span title="+0.97" style="background:rgba(220,50,47,0.97)">E</span><span title="+0.76" style="background:rgba(220,50,47,0.76)">T</span><span title="+0.97" style="background:rgba(220,50,47,0.97)">R</span><span title="+0.95" style="background:rgba(220,50,47,0.95)">U</span><span title="-0.97" style="background:rgba(38,139,210,0.97)">C</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">H</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">I</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">O</span><span title="-0.98" style="background:rgba(38,139,210,0.98)">:</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">⏎<br></span><span title="+0.98" style="background:rgba(220,50,47,0.98)">F</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">t</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">h</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="-0.93" style="background:rgba(38,139,210,0.93)">r</span><span title="+0.91" style="background:rgba(220,50,47,0.91)">,</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">w</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">f</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+0.98" style="background:rgba(220,50,47,0.98)">,</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">g</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">t</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">l</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="-0.33" style="background:rgba(38,139,210,0.33)">m</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+0.77" style="background:rgba(220,50,47,0.77)">n</span><span title="+0.92" style="background:rgba(220,50,47,0.92)">,</span><span title="+0.99" style="background:rgba(220,50,47,0.99)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+0.99" style="background:rgba(220,50,47,0.99)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+0.97" style="background:rgba(220,50,47,0.97)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">u</span><span title="-0.59" style="background:rgba(38,139,210,0.59)">;</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">⏎<br></span><span title="+1.00" style="background:rgba(220,50,47,1.00)">I</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">w</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">l</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">l</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">t</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">o</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">V</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+0.99" style="background:rgba(220,50,47,0.99)">c</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+0.86" style="background:rgba(220,50,47,0.86)">;</span><span title="+0.91" style="background:rgba(220,50,47,0.91)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">S</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">u</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">y</span><span title="+0.99" style="background:rgba(220,50,47,0.99)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">c</span><span title="+0.99" style="background:rgba(220,50,47,0.99)">o</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">m</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">s</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">p</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">c</span><span title="+0.84" style="background:rgba(220,50,47,0.84)">e</span><span title="+0.82" style="background:rgba(220,50,47,0.82)">:</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">⏎<br></span><span title="+1.00" style="background:rgba(220,50,47,1.00)">W</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">w</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">l</span><span title="+0.99" style="background:rgba(220,50,47,0.99)">l</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">h</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">v</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">r</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">g</span><span title="+0.95" style="background:rgba(220,50,47,0.95)">s</span><span title="+0.99" style="background:rgba(220,50,47,0.99)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">t</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">h</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="-0.99" style="background:rgba(38,139,210,0.99)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">g</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">s</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">f</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+0.94" style="background:rgba(220,50,47,0.94)">r</span><span title="+0.57" style="background:rgba(220,50,47,0.57)">r</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">y</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">;</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">⏎<br></span><span title="-0.42" style="background:rgba(38,139,210,0.42)">A</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">k</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">s</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">s</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="-0.91" style="background:rgba(38,139,210,0.91)">m</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">,</span><span title="+0.99" style="background:rgba(220,50,47,0.99)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">K</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">t</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">,</span><span title="+0.99" style="background:rgba(220,50,47,0.99)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">w</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">w</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">l</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">l</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">b</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="-0.93" style="background:rgba(38,139,210,0.93)">m</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">r</span><span title="-0.91" style="background:rgba(38,139,210,0.91)">r</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="-0.64" style="background:rgba(38,139,210,0.64)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">o</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">'</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">S</span><span title="+0.99" style="background:rgba(220,50,47,0.99)">u</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+0.98" style="background:rgba(220,50,47,0.98)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">y</span><span title="+0.98" style="background:rgba(220,50,47,0.98)">.</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">⏎<br></span></div>
+<p>Each letter is coloured by unit 18 in the last layer of the plain RNN, on a passage the model never trained on. Red is +1 and blue is −1. The unit sits near +1 inside a line and flips to −1 at every line end.</p>
+</section>
+<section id="how-i-tested-it" class="level2">
+<h2 class="anchored" data-anchor-id="how-i-tested-it">How I tested it</h2>
+<p>A <em>fact</em> is a yes/no property of the text read so far, marked at every letter: “just read a newline”, “inside an all-capitals word”, “35 or more letters into the line”. I wrote 60 of them in six groups: the letter just read, position in the word, position in the line, sentences, letter pairs, and the previous word. One (“just read q”) was too rare to score, which leaves 59.</p>
+<p>Each fact got three tests, on 100,000 letters of held-out text fed in 100-letter windows, the length the models trained on:</p>
+<ol type="1">
+<li><strong>Best unit.</strong> The single unit whose value best separates the yes-letters from the no-letters. The score is AUC: 1.00 is perfect separation and 0.50 is no link.</li>
+<li><strong>Layer probe.</strong> A straight-line fit from all the units of one layer, scored the same way.</li>
+<li><strong>Ablation.</strong> Force the best unit to its average “no” value and measure how much the next-letter loss rises at the fact’s letters, compared with forcing a random unit.</li>
+</ol>
+<p>Units were chosen on one half of the text and every number below comes from the other half.</p>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<section id="near-facts-are-tracked-far-facts-are-not" class="level3">
+<h3 class="anchored" data-anchor-id="near-facts-are-tracked-far-facts-are-not">Near facts are tracked, far facts are not</h3>
+<p>In the plain RNN:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>How the fact is stored</th>
+<th>Facts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One unit is enough (AUC 0.95 or more)</td>
+<td>37</td>
+</tr>
+<tr class="even">
+<td>One layer together (probe 0.95 or more)</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Partly (probe 0.80 to 0.95)</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Not readable</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p>The six unreadable facts all need memory beyond a few words:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Fact</th>
+<th>Layer probe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20 or more letters into a line</td>
+<td>0.69</td>
+</tr>
+<tr class="even">
+<td>35 or more letters into a line</td>
+<td>0.67</td>
+</tr>
+<tr class="odd">
+<td>45 or more letters into a line</td>
+<td>0.68</td>
+</tr>
+<tr class="even">
+<td>First line of a speech</td>
+<td>0.63</td>
+</tr>
+<tr class="odd">
+<td>A later line of a speech</td>
+<td>0.68</td>
+</tr>
+<tr class="even">
+<td>5 or more words since the last full stop</td>
+<td>0.71</td>
+</tr>
+</tbody>
+</table>
+<p>This agrees with a separate measurement: in the plain RNN the gradient 50 letters back is about 10<sup>-11</sup> of the gradient at the last letter. See <a href="../experiments/does-attention-help-an-rnn.html">Does attention help an RNN?</a>.</p>
+</section>
+<section id="tracked-is-not-the-same-as-used" class="level3">
+<h3 class="anchored" data-anchor-id="tracked-is-not-the-same-as-used">Tracked is not the same as used</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Result of forcing units</th>
+<th>Facts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One unit changes the predictions</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Five units together are needed</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>A small effect</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>No measurable effect</td>
+<td>40</td>
+</tr>
+</tbody>
+</table>
+<p>“Just read a blank line” shows why. One unit in the first layer separates it perfectly (AUC 1.00), yet forcing that unit changes the loss by −0.008. Forcing the five best units together raises it by 0.555, against 0.074 for five random units. The model keeps several copies.</p>
+<p>The single units that mattered are mostly in the last two layers:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Fact</th>
+<th>Unit</th>
+<th>Loss rise when forced</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inside an all-capitals word</td>
+<td>layer 3, unit 57</td>
+<td>+0.187</td>
+</tr>
+<tr class="even">
+<td>Just read a capital letter</td>
+<td>layer 3, unit 7</td>
+<td>+0.111</td>
+</tr>
+<tr class="odd">
+<td>A word just ended</td>
+<td>layer 3, unit 68</td>
+<td>+0.107</td>
+</tr>
+<tr class="even">
+<td>Just read “ll”</td>
+<td>layer 0, unit 81</td>
+<td>+0.080</td>
+</tr>
+<tr class="odd">
+<td>Still in the first word of a line</td>
+<td>layer 3, unit 57</td>
+<td>+0.071</td>
+</tr>
+<tr class="even">
+<td>Just read “the”</td>
+<td>layer 2, unit 94</td>
+<td>+0.062</td>
+</tr>
+<tr class="odd">
+<td>Just read a vowel</td>
+<td>layer 2, unit 72</td>
+<td>+0.059</td>
+</tr>
+</tbody>
+</table>
+<p>The larger V2 model spreads things further: only 1 fact there depends on a single unit.</p>
+</section>
+<section id="attention-easier-to-read-out-not-more-useful" class="level3">
+<h3 class="anchored" data-anchor-id="attention-easier-to-read-out-not-more-useful">Attention: easier to read out, not more useful</h3>
+<p>How well each far fact can be read from what the output layer sees:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Fact</th>
+<th>Plain RNN</th>
+<th>1 head</th>
+<th>4 heads</th>
+<th>V2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First line of a speech</td>
+<td>0.63</td>
+<td>0.64</td>
+<td>0.72</td>
+<td>0.79</td>
+</tr>
+<tr class="even">
+<td>A later line of a speech</td>
+<td>0.67</td>
+<td>0.69</td>
+<td>0.76</td>
+<td>0.83</td>
+</tr>
+<tr class="odd">
+<td>5 or more words since the last full stop</td>
+<td>0.69</td>
+<td>0.72</td>
+<td>0.77</td>
+<td>0.84</td>
+</tr>
+<tr class="even">
+<td>20 or more letters into a line</td>
+<td>0.67</td>
+<td>0.68</td>
+<td>0.70</td>
+<td>0.76</td>
+</tr>
+<tr class="odd">
+<td>35 or more letters into a line</td>
+<td>0.65</td>
+<td>0.66</td>
+<td>0.68</td>
+<td>0.74</td>
+</tr>
+<tr class="even">
+<td>45 or more letters into a line</td>
+<td>0.67</td>
+<td>0.66</td>
+<td>0.70</td>
+<td>0.75</td>
+</tr>
+</tbody>
+</table>
+<p>The loss at those same letters barely changes. At “first line of a speech” it is 1.62, 1.62, 1.63 and 1.62 across the four models. Knowing how far into the line you are does little for guessing the next letter.</p>
+</section>
+<section id="names-and-grammar" class="level3">
+<h3 class="anchored" data-anchor-id="names-and-grammar">Names and grammar</h3>
+<p>The models know where a speaker’s name goes. After a blank line they give a capital letter 99 to 100% of the chance, and after the name and its colon they give a newline 94 to 97%.</p>
+<p>They do not know the names themselves. On speaker names in the held-out text the plain RNN’s loss is 4.43, worse than the 4.17 of guessing uniformly over 65 letters. All 424 speaker labels in that half of the text are names that never occur in the training split.</p>
+<p>For grammar I used crossed pairs, which cancel out how common each word is: the model should give more chance to “Thou art” plus “He is” than to “Thou is” plus “He art”.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rule</th>
+<th>Plain RNN</th>
+<th>1 head</th>
+<th>4 heads</th>
+<th>V2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Verb matches subject, “to be” (Thou art / He is)</td>
+<td>12/12</td>
+<td>12/12</td>
+<td>12/12</td>
+<td>12/12</td>
+</tr>
+<tr class="even">
+<td>Verb matches subject, other verbs (Thou hast / He hath)</td>
+<td>13/13</td>
+<td>13/13</td>
+<td>13/13</td>
+<td>13/13</td>
+</tr>
+<tr class="odd">
+<td>a or an</td>
+<td>8/8</td>
+<td>8/8</td>
+<td>8/8</td>
+<td>8/8</td>
+</tr>
+<tr class="even">
+<td>me or I</td>
+<td>8/8</td>
+<td>8/8</td>
+<td>8/8</td>
+<td>8/8</td>
+</tr>
+<tr class="odd">
+<td>Verb or noun (He shall speak / The old king)</td>
+<td>8/8</td>
+<td>8/8</td>
+<td>8/8</td>
+<td>8/8</td>
+</tr>
+<tr class="even">
+<td>One or many (This man / These men)</td>
+<td>5/8</td>
+<td>4/8</td>
+<td>6/8</td>
+<td>6/8</td>
+</tr>
+<tr class="odd">
+<td>Subject 20 or more letters back (The kings of this fair land are)</td>
+<td>3/8</td>
+<td>3/8</td>
+<td>5/8</td>
+<td>5/8</td>
+</tr>
+</tbody>
+</table>
+<p>In the last row the average margin is 0.0 for every model, so the 5 out of 8 is noise: the verb the model picks does not depend on the distant subject at all.</p>
+</section>
+</section>
+<section id="limits" class="level2">
+<h2 class="anchored" data-anchor-id="limits">Limits</h2>
+<ul>
+<li>The cut-offs (AUC 0.95, a loss rise of 0.05, three times the random figure) are my choices.</li>
+<li>The probe is a straight-line fit. “Not readable” means not readable that way.</li>
+<li>Units were forced at the layer’s output, not inside the RNN’s memory loop.</li>
+<li>V2 is both larger and wired differently, so its gains cannot be pinned on where the attention sits.</li>
+<li>The grammar test has 65 pairs that I wrote myself, 8 to 13 per rule.</li>
+<li>Each model was trained once, from one random seed.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/pradhuman2022\.github\.io\/ml-journal\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Built with Quarto. Code and notebooks are on <a href="https://github.com/pradhuman2022/ml-journal">GitHub</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

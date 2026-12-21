@@ -1,0 +1,38 @@
+[
+  {
+    "listing": "/blog/index.html",
+    "items": []
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/experiments/what-a-char-rnn-remembers.html",
+      "/experiments/does-attention-help-an-rnn.html"
+    ]
+  },
+  {
+    "listing": "/notes.html",
+    "items": [
+      "notes/smol-rnn.html",
+      "notes/smol-chatgpt.html",
+      "notes/gnn--message-passing-.html",
+      "notes/gnn--representation-learning.html",
+      "notes/GraphFeatureDesign.html",
+      "notes/DeepLNetwork.html",
+      "notes/DNN-with-optimisers.html",
+      "notes/DeepLNetwork13.html",
+      "notes/the-thresholds.html",
+      "notes/walmart-data.html",
+      "notes/pca-implementation-.html",
+      "notes/featurescaling.html",
+      "notes/FunctionPlotting.html"
+    ]
+  },
+  {
+    "listing": "/experiments/index.html",
+    "items": [
+      "/experiments/what-a-char-rnn-remembers.html",
+      "/experiments/does-attention-help-an-rnn.html"
+    ]
+  }
+]
