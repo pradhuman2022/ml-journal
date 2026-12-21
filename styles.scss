@@ -1,0 +1,32 @@
+/*-- scss:rules --*/
+// A reading column like an article page, not a docs page.
+main.content { font-size: 1.06rem; line-height: 1.7; }
+h1.title { font-weight: 700; letter-spacing: -0.01em; }
+.lead { font-size: 1.3rem; line-height: 1.5; color: #444; max-width: 40em; }
+
+// Listing cards: a quiet border that lifts on hover.
+.quarto-grid-item, .quarto-post { border-radius: 10px; transition: box-shadow .15s ease; }
+.quarto-grid-item:hover { box-shadow: 0 4px 18px rgba(0, 0, 0, .10); }
+.quarto-grid-item .card-img-top, .quarto-post .thumbnail img { object-fit: cover; object-position: top left; }
+
+// Text coloured by one hidden unit (used in the experiment write-ups).
+.unit-view { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .95rem; line-height: 1.9;
+  white-space: pre-wrap; padding: 1rem 1.25rem; border: 1px solid #e5e5e5; border-radius: 10px; overflow-x: auto; }
+
+// Key findings box at the top of a write-up.
+.callout-finding { border-left: 4px solid #2a7ae2; background: #f5f9ff; padding: .9rem 1.2rem; border-radius: 6px; margin: 1.2rem 0 1.6rem; }
+.callout-finding p:last-child, .callout-finding ul:last-child { margin-bottom: 0; }
+table { font-size: .95rem; }
+
+// Lists read in the same serif as paragraphs (the theme sets it on <p> only).
+main.content li { font-family: Georgia, Cambria, "Times New Roman", Times, serif; }
+// The notebook list has no dates, so drop the empty date column.
+#listing-notebooks .metadata { display: none; }
+// Tables whose first column is a short name: keep the name on one line (phones were splitting it mid-word).
+.nowrap-first td:first-child { white-space: nowrap; }
+// On phones a wide table scrolls inside its own box, so the page never scrolls sideways.
+@media (max-width: 767px) { main.content table { display: block; overflow-x: auto; } }
+// Same rule for the rest: pictures shrink to the column, long formulas scroll, long code words wrap.
+main.content img { max-width: 100%; height: auto; }
+main.content mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+main.content :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }

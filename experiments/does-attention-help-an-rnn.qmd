@@ -1,0 +1,71 @@
+---
+title: "Does attention help an RNN?"
+description: "Attention lets the training signal reach 100 letters back instead of about 10. The validation loss barely moves. This is why."
+date: 2026-12-20
+categories: [RNN, attention, training]
+image: img/gradient-reach.png
+image-alt: "Gradient size against distance back: the plain RNN falls off a cliff, the attention models stay flat."
+---
+
+::: {.callout-finding}
+**What I found**
+
+- **Attention fixes the reach.** In a plain RNN the gradient 50 letters back is about 10^-11^ of the gradient at the last letter. With attention it stays near 1 to 3% all the way back to 100 letters.
+- **The loss hardly notices.** Validation loss goes from 1.613 to 1.612 with one head and 1.604 with four.
+- **The reason is the task.** Guessing the next letter of Shakespeare mostly needs the last ten letters, and the plain RNN already has those.
+:::
+
+## Setup
+
+I wrote a vanilla RNN from scratch in PyTorch (a cell, a layer that runs it over time, and a stack of layers), then added causal multi-head attention in two ways. The code is in the [smol-rnn notebook](../notes/smol-rnn.ipynb).
+
+| Model | What it is | Parameters | Steps | Validation loss |
+|---|---|---|---|---|
+| Plain RNN | 4 RNN layers, 100 units each | 82,245 | 4,000 | 1.613 |
+| 1 head | one attention head after the last layer | 122,345 | 4,000 | 1.612 |
+| 4 heads | four attention heads after the last layer | 122,345 | 4,000 | 1.604 |
+| V2 | 200 units per layer, four heads after every layer | 951,625 | 1,500 | 1.592 |
+
+All four read 100 letters at a time from Tiny Shakespeare. Every attention block is a residual: its output is added to what the RNN layer produced.
+
+![V1 puts attention on top of the RNN stack. V2 puts an attention block after every RNN layer.](../notes/rnn-attn-between.png)
+
+## The loss barely moves
+
+![Validation loss during training. These curves use a 20-batch sample of the validation set, so they sit lower than the full-validation figures in the table.](img/val-curves.png)
+
+The three 100-unit models are within 0.009 of each other. V2 is 0.02 better with eight times the parameters.
+
+## The reach changes completely
+
+For each trained model I took the loss of the last prediction only and measured how large its gradient is at each earlier letter.
+
+![Gradient size at each earlier letter, relative to the last letter. Note the log scale.](img/gradient-reach.png)
+
+| Model | 10 letters back | 50 letters back | 99 letters back |
+|---|---|---|---|
+| Plain RNN | 0.032 | 5 × 10^-11^ | 3 × 10^-23^ |
+| 1 head | 0.028 | 0.014 | 0.015 |
+| 4 heads | 0.042 | 0.017 | 0.022 |
+| V2 | 0.058 | 0.027 | 0.032 |
+
+The plain RNN keeps roughly 60% of the signal per step, so it has nothing left after a few dozen letters. Attention gives every earlier letter a direct path.
+
+## Why the reach does not turn into a lower loss
+
+In a [follow-up experiment](what-a-char-rnn-remembers.qmd) I checked what each model can read about far-away context, and what that does to the loss at those letters.
+
+| | Plain RNN | 1 head | 4 heads | V2 |
+|---|---|---|---|---|
+| "20 or more letters into a line": how readable (0.5 to 1.0) | 0.67 | 0.68 | 0.70 | 0.76 |
+| Loss at those letters | 1.67 | 1.68 | 1.66 | 1.66 |
+| Loss inside speaker names | 4.43 | 4.04 | 4.33 | 3.79 |
+
+Far-away facts become a little easier to read out, and the loss at those letters does not change. The clearest gain is on speaker names. One possible reason, which I have not tested, is that attention can look back at an earlier mention of the same name.
+
+## Limits
+
+- Each model was trained once, from one random seed. A gap of 0.009 is within what a different seed could produce.
+- V2 differs from the others in size, wiring and training steps at once, so its result does not isolate any one of them.
+- V2's training loss was about 0.16 below its sampled validation loss by the end, a sign it had started to overfit.
+- The attention has no position information of its own. It sees only what the RNN layers pass to it.

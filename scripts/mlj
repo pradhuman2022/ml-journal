@@ -18,7 +18,7 @@ usage() {
   echo ""
   echo "Commands:"
   echo "  new <title> [path]   Create a new scaffold notebook"
-  echo "  convert              Convert all notebooks to HTML for GitHub Pages"
+  echo "  convert              Build the site into docs/ (runs quarto render)"
   echo "  run [path]           Launch Jupyter (file or directory)"
   echo "  kaggle-setup         Install kaggle CLI and configure API token"
   echo "  data <id>            Download Kaggle dataset or competition into notes/data/"

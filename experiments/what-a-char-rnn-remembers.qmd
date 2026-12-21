@@ -1,0 +1,143 @@
+---
+title: "What does a character-level RNN keep track of?"
+description: "Sixty yes/no facts about the text, four small models, and three tests for each fact: is it stored in one unit, is it stored at all, and does the model use it?"
+date: 2026-12-21
+categories: [interpretability, RNN, attention]
+image: img/unit18.png
+image-alt: "A passage of Shakespeare with each letter coloured by one hidden unit."
+---
+
+::: {.callout-finding}
+**What I found**
+
+- **Near facts are tracked, far ones are not.** Of 59 facts about the text, 37 can be read from a single hidden unit and 11 more from one layer taken together. The 6 that cannot be read are all long-range, such as how far into the line the model is.
+- **Tracked is not the same as used.** Forcing the best single unit changes the model's predictions for only 7 facts. Another 10 need five units forced together.
+- **Grammar follows the same pattern.** All four models get 49 of 49 neighbouring-word pairs right ("Thou art", "He is") and are at chance when the subject is 20 or more letters back.
+- **Attention makes far facts easier to read out, but not more useful.** The loss at those positions does not move.
+:::
+
+## The models
+
+Four character-level models, written from scratch in PyTorch and trained on Tiny Shakespeare. The code is in the [smol-rnn notebook](../notes/smol-rnn.ipynb).
+
+| Model | What it is | Parameters | Validation loss |
+|---|---|---|---|
+| Plain RNN | 4 RNN layers, 100 units each | 82,245 | 1.613 |
+| 1 head | the same, with one attention head after the last layer | 122,345 | 1.612 |
+| 4 heads | the same, with four attention heads after the last layer | 122,345 | 1.604 |
+| V2 | 200 units per layer, four attention heads after every layer | 951,625 | 1.592 |
+
+## One unit, as an example
+
+```{=html}
+<div class="unit-view" role="img" aria-label="A passage of Shakespeare with each letter coloured by one hidden unit: red inside lines, blue at each line end."><span title="+1.00" style="background:rgba(220,50,47,1.00)">P</span><span title="+0.97" style="background:rgba(220,50,47,0.97)">E</span><span title="+0.76" style="background:rgba(220,50,47,0.76)">T</span><span title="+0.97" style="background:rgba(220,50,47,0.97)">R</span><span title="+0.95" style="background:rgba(220,50,47,0.95)">U</span><span title="-0.97" style="background:rgba(38,139,210,0.97)">C</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">H</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">I</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">O</span><span title="-0.98" style="background:rgba(38,139,210,0.98)">:</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">⏎<br></span><span title="+0.98" style="background:rgba(220,50,47,0.98)">F</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">t</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">h</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="-0.93" style="background:rgba(38,139,210,0.93)">r</span><span title="+0.91" style="background:rgba(220,50,47,0.91)">,</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">w</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">f</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+0.98" style="background:rgba(220,50,47,0.98)">,</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">g</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">t</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">l</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="-0.33" style="background:rgba(38,139,210,0.33)">m</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+0.77" style="background:rgba(220,50,47,0.77)">n</span><span title="+0.92" style="background:rgba(220,50,47,0.92)">,</span><span title="+0.99" style="background:rgba(220,50,47,0.99)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+0.99" style="background:rgba(220,50,47,0.99)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+0.97" style="background:rgba(220,50,47,0.97)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">u</span><span title="-0.59" style="background:rgba(38,139,210,0.59)">;</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">⏎<br></span><span title="+1.00" style="background:rgba(220,50,47,1.00)">I</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">w</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">l</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">l</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">t</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">o</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">V</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+0.99" style="background:rgba(220,50,47,0.99)">c</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+0.86" style="background:rgba(220,50,47,0.86)">;</span><span title="+0.91" style="background:rgba(220,50,47,0.91)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">S</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">u</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">y</span><span title="+0.99" style="background:rgba(220,50,47,0.99)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">c</span><span title="+0.99" style="background:rgba(220,50,47,0.99)">o</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">m</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">s</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">p</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">c</span><span title="+0.84" style="background:rgba(220,50,47,0.84)">e</span><span title="+0.82" style="background:rgba(220,50,47,0.82)">:</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">⏎<br></span><span title="+1.00" style="background:rgba(220,50,47,1.00)">W</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">w</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">l</span><span title="+0.99" style="background:rgba(220,50,47,0.99)">l</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">h</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">v</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">r</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">g</span><span title="+0.95" style="background:rgba(220,50,47,0.95)">s</span><span title="+0.99" style="background:rgba(220,50,47,0.99)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">t</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">h</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="-0.99" style="background:rgba(38,139,210,0.99)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">g</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">s</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">f</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+0.94" style="background:rgba(220,50,47,0.94)">r</span><span title="+0.57" style="background:rgba(220,50,47,0.57)">r</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">y</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">;</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">⏎<br></span><span title="-0.42" style="background:rgba(38,139,210,0.42)">A</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">k</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">s</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">s</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="-0.91" style="background:rgba(38,139,210,0.91)">m</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">,</span><span title="+0.99" style="background:rgba(220,50,47,0.99)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">K</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">t</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">,</span><span title="+0.99" style="background:rgba(220,50,47,0.99)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">w</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">w</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">l</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">l</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">b</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="-0.93" style="background:rgba(38,139,210,0.93)">m</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">r</span><span title="-0.91" style="background:rgba(38,139,210,0.91)">r</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">i</span><span title="-0.64" style="background:rgba(38,139,210,0.64)">e</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)"> </span><span title="+1.00" style="background:rgba(220,50,47,1.00)">o</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">&#x27;</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">S</span><span title="+0.99" style="background:rgba(220,50,47,0.99)">u</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">n</span><span title="+0.98" style="background:rgba(220,50,47,0.98)">d</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">a</span><span title="+1.00" style="background:rgba(220,50,47,1.00)">y</span><span title="+0.98" style="background:rgba(220,50,47,0.98)">.</span><span title="-1.00" style="background:rgba(38,139,210,1.00)">⏎<br></span></div>
+```
+
+Each letter is coloured by unit 18 in the last layer of the plain RNN, on a passage the model never trained on. Red is +1 and blue is −1. The unit sits near +1 inside a line and flips to −1 at every line end.
+
+## How I tested it
+
+A *fact* is a yes/no property of the text read so far, marked at every letter: "just read a newline", "inside an all-capitals word", "35 or more letters into the line". I wrote 60 of them in six groups: the letter just read, position in the word, position in the line, sentences, letter pairs, and the previous word. One ("just read q") was too rare to score, which leaves 59.
+
+Each fact got three tests, on 100,000 letters of held-out text fed in 100-letter windows, the length the models trained on:
+
+1. **Best unit.** The single unit whose value best separates the yes-letters from the no-letters. The score is AUC: 1.00 is perfect separation and 0.50 is no link.
+2. **Layer probe.** A straight-line fit from all the units of one layer, scored the same way.
+3. **Ablation.** Force the best unit to its average "no" value and measure how much the next-letter loss rises at the fact's letters, compared with forcing a random unit.
+
+Units were chosen on one half of the text and every number below comes from the other half.
+
+## Results
+
+### Near facts are tracked, far facts are not
+
+In the plain RNN:
+
+| How the fact is stored | Facts |
+|---|---|
+| One unit is enough (AUC 0.95 or more) | 37 |
+| One layer together (probe 0.95 or more) | 11 |
+| Partly (probe 0.80 to 0.95) | 5 |
+| Not readable | 6 |
+
+The six unreadable facts all need memory beyond a few words:
+
+| Fact | Layer probe |
+|---|---|
+| 20 or more letters into a line | 0.69 |
+| 35 or more letters into a line | 0.67 |
+| 45 or more letters into a line | 0.68 |
+| First line of a speech | 0.63 |
+| A later line of a speech | 0.68 |
+| 5 or more words since the last full stop | 0.71 |
+
+This agrees with a separate measurement: in the plain RNN the gradient 50 letters back is about 10^-11^ of the gradient at the last letter. See [Does attention help an RNN?](does-attention-help-an-rnn.qmd).
+
+### Tracked is not the same as used
+
+| Result of forcing units | Facts |
+|---|---|
+| One unit changes the predictions | 7 |
+| Five units together are needed | 10 |
+| A small effect | 2 |
+| No measurable effect | 40 |
+
+"Just read a blank line" shows why. One unit in the first layer separates it perfectly (AUC 1.00), yet forcing that unit changes the loss by −0.008. Forcing the five best units together raises it by 0.555, against 0.074 for five random units. The model keeps several copies.
+
+The single units that mattered are mostly in the last two layers:
+
+| Fact | Unit | Loss rise when forced |
+|---|---|---|
+| Inside an all-capitals word | layer 3, unit 57 | +0.187 |
+| Just read a capital letter | layer 3, unit 7 | +0.111 |
+| A word just ended | layer 3, unit 68 | +0.107 |
+| Just read "ll" | layer 0, unit 81 | +0.080 |
+| Still in the first word of a line | layer 3, unit 57 | +0.071 |
+| Just read "the" | layer 2, unit 94 | +0.062 |
+| Just read a vowel | layer 2, unit 72 | +0.059 |
+
+The larger V2 model spreads things further: only 1 fact there depends on a single unit.
+
+### Attention: easier to read out, not more useful
+
+How well each far fact can be read from what the output layer sees:
+
+| Fact | Plain RNN | 1 head | 4 heads | V2 |
+|---|---|---|---|---|
+| First line of a speech | 0.63 | 0.64 | 0.72 | 0.79 |
+| A later line of a speech | 0.67 | 0.69 | 0.76 | 0.83 |
+| 5 or more words since the last full stop | 0.69 | 0.72 | 0.77 | 0.84 |
+| 20 or more letters into a line | 0.67 | 0.68 | 0.70 | 0.76 |
+| 35 or more letters into a line | 0.65 | 0.66 | 0.68 | 0.74 |
+| 45 or more letters into a line | 0.67 | 0.66 | 0.70 | 0.75 |
+
+The loss at those same letters barely changes. At "first line of a speech" it is 1.62, 1.62, 1.63 and 1.62 across the four models. Knowing how far into the line you are does little for guessing the next letter.
+
+### Names and grammar
+
+The models know where a speaker's name goes. After a blank line they give a capital letter 99 to 100% of the chance, and after the name and its colon they give a newline 94 to 97%.
+
+They do not know the names themselves. On speaker names in the held-out text the plain RNN's loss is 4.43, worse than the 4.17 of guessing uniformly over 65 letters. All 424 speaker labels in that half of the text are names that never occur in the training split.
+
+For grammar I used crossed pairs, which cancel out how common each word is: the model should give more chance to "Thou art" plus "He is" than to "Thou is" plus "He art".
+
+| Rule | Plain RNN | 1 head | 4 heads | V2 |
+|---|---|---|---|---|
+| Verb matches subject, "to be" (Thou art / He is) | 12/12 | 12/12 | 12/12 | 12/12 |
+| Verb matches subject, other verbs (Thou hast / He hath) | 13/13 | 13/13 | 13/13 | 13/13 |
+| a or an | 8/8 | 8/8 | 8/8 | 8/8 |
+| me or I | 8/8 | 8/8 | 8/8 | 8/8 |
+| Verb or noun (He shall speak / The old king) | 8/8 | 8/8 | 8/8 | 8/8 |
+| One or many (This man / These men) | 5/8 | 4/8 | 6/8 | 6/8 |
+| Subject 20 or more letters back (The kings of this fair land are) | 3/8 | 3/8 | 5/8 | 5/8 |
+
+In the last row the average margin is 0.0 for every model, so the 5 out of 8 is noise: the verb the model picks does not depend on the distant subject at all.
+
+## Limits
+
+- The cut-offs (AUC 0.95, a loss rise of 0.05, three times the random figure) are my choices.
+- The probe is a straight-line fit. "Not readable" means not readable that way.
+- Units were forced at the layer's output, not inside the RNN's memory loop.
+- V2 is both larger and wired differently, so its gains cannot be pinned on where the attention sits.
+- The grammar test has 65 pairs that I wrote myself, 8 to 13 per rule.
+- Each model was trained once, from one random seed.

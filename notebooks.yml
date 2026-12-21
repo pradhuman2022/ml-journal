@@ -1,0 +1,52 @@
+- path: notes/smol-rnn.ipynb
+  title: "smol-rnn: a character RNN from scratch"
+  description: "Cell, layer and stack written by hand, then attention on top and between layers. Trained on Tiny Shakespeare, with diagrams, experiments and saved models."
+  categories: [from scratch, sequence models]
+- path: notes/smol-chatgpt.ipynb
+  title: "smol-chatgpt: a small GPT from scratch"
+  description: "A character-level transformer on Tiny Shakespeare, with a diagram of the model."
+  categories: [from scratch, sequence models]
+- path: notes/gnn--message-passing-.ipynb
+  title: "GNN: message passing"
+  description: "Why message passing works (homophily), when it fails, loopy belief propagation, and deep graph encoders."
+  categories: [graphs]
+- path: notes/gnn--representation-learning.ipynb
+  title: "GNN: representation learning"
+  description: "Node embeddings, the encoder-decoder view, shallow encoders and random walks."
+  categories: [graphs]
+- path: notes/GraphFeatureDesign.ipynb
+  title: "GNN: feature design"
+  description: "Hand-made graph features: eigenvector centrality by power iteration, and the clustering coefficient."
+  categories: [graphs]
+- path: notes/DeepLNetwork.ipynb
+  title: "A neural network from scratch, L layers"
+  description: "Forward and backward passes for an L-layer network, written by hand."
+  categories: [from scratch, neural networks]
+- path: notes/DNN-with-optimisers.ipynb
+  title: "The from-scratch network, with L2 regularisation"
+  description: "The L-layer network extended, with the details of how L2 regularisation is implemented."
+  categories: [from scratch, neural networks]
+- path: notes/DeepLNetwork13.ipynb
+  title: "The from-scratch network, with batch norm and mini-batches"
+  description: "Batch norm, optimisers, mini-batches and regularisation added to the hand-written network."
+  categories: [from scratch, neural networks]
+- path: notes/the-thresholds.ipynb
+  title: "The thresholds: class imbalance"
+  description: "Target distribution, which features to drop, and resampling: undersampling, SMOTE and hybrid methods."
+  categories: [classical ML]
+- path: notes/walmart-data.ipynb
+  title: "Walmart sales: residuals and likelihood"
+  description: "What residuals say about a model, why random noise forms a bell curve, and the loss function as log-likelihood."
+  categories: [classical ML]
+- path: notes/pca-implementation-.ipynb
+  title: "PCA, data splits and learning curves"
+  description: "PCA implemented by hand, plus notes on train, validation and test splits, cross-validation and reading a learning curve."
+  categories: [classical ML]
+- path: notes/featurescaling.ipynb
+  title: "Feature scaling"
+  description: "Feature scaling experiments, tested with a random forest."
+  categories: [classical ML]
+- path: notes/FunctionPlotting.ipynb
+  title: "Function plotting and calculus"
+  description: "Plotting functions and their derivatives."
+  categories: [maths]

@@ -1,2 +1,7 @@
 notes/data/
 notes/input.txt
+
+# Quarto's cache
+/.quarto/
+
+**/*.quarto_ipynb

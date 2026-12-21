@@ -1,0 +1,4 @@
+# Applies to every notebook page.
+code-fold: show
+code-tools: true
+toc-depth: 3

@@ -1,0 +1,12 @@
+- path: experiments/what-a-char-rnn-remembers.qmd
+  title: "What does a character-level RNN keep track of?"
+  description: "Sixty facts about the text, four models, three tests each. Near facts are stored, far ones are not, and stored is not the same as used."
+  image: experiments/img/unit18.png
+- path: experiments/does-attention-help-an-rnn.qmd
+  title: "Does attention help an RNN?"
+  description: "The training signal reaches 100 letters back instead of 10. The loss moves by 0.009. Why."
+  image: experiments/img/gradient-reach.png
+- path: notes/relu-boundary-lab.html
+  title: "ReLU boundary lab"
+  description: "Interactive: watch every neuron of a small ReLU network bend the decision boundary as it trains."
+  image: img/relu-boundary-lab.png
