@@ -1,0 +1,28 @@
+---
+title: "Small models, built from scratch and taken apart"
+toc: false
+listing:
+  - id: featured
+    contents: featured.yml
+    type: grid
+    grid-columns: 3
+    fields: [image, title, description]
+    sort: false
+    image-height: 170px
+---
+
+::: {.lead}
+I'm learning machine learning by writing models from a blank file, training them, and then opening them up to see what they learned. This is the journal.
+:::
+
+## Start here
+
+::: {#featured}
+:::
+
+## What's in the journal
+
+- **[Experiments](experiments/index.qmd).** One question each, with the finding, the evidence and the limits.
+- **[Blog](blog/index.qmd).** Explanations and notes from what I'm learning.
+- **[Notebooks](notes.qmd).** The from-scratch builds and study notes, 13 so far, plus two interactive pages.
+- **[Learning resources](resources.qmd).** The papers, tools and courses I'm working through.

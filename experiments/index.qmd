@@ -1,0 +1,12 @@
+---
+title: "Experiments"
+subtitle: "One question each: what I asked, what I found, and where the result stops being trustworthy."
+toc: false
+listing:
+  contents: "*.qmd"
+  type: default
+  sort: "date desc"
+  categories: true
+  fields: [image, date, title, description, categories]
+  image-height: 170px
+---

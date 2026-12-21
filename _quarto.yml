@@ -1,0 +1,47 @@
+project:
+  type: website
+  output-dir: docs             # the folder GitHub Pages serves
+  post-render: scripts/post_render.py
+  render:
+    - index.qmd
+    - about.qmd
+    - notes.qmd
+    - resources.qmd
+    - experiments/
+    - blog/
+    - notes/*.ipynb
+  resources:
+    - notes/*.png              # pictures next to the notebooks; Quarto misses ones placed with an <img> tag
+    - notes/optimizer-playground.html
+    - notes/relu-boundary-lab.html
+
+website:
+  title: "ml-journal"
+  description: "Small models built from scratch, then taken apart to see what they learned."
+  site-url: https://pradhuman2022.github.io/ml-journal/
+  repo-url: https://github.com/pradhuman2022/ml-journal
+  navbar:
+    left:
+      - text: Experiments
+        href: experiments/index.qmd
+      - text: Blog
+        href: blog/index.qmd
+      - text: Notebooks
+        href: notes.qmd
+      - text: Learning resources
+        href: resources.qmd
+      - text: About
+        href: about.qmd
+    right:
+      - icon: github
+        href: https://github.com/pradhuman2022/ml-journal
+        aria-label: The ml-journal repository on GitHub
+  page-footer:
+    center: "Built with Quarto. Code and notebooks are on [GitHub](https://github.com/pradhuman2022/ml-journal)."
+
+format:
+  html:
+    theme: [litera, styles.scss]
+    toc: true
+    code-copy: true
+    link-external-newwindow: true

@@ -1,0 +1,8 @@
+- path: notes/relu-boundary-lab.html
+  title: "ReLU boundary lab"
+  description: "A 2-input network with three ReLU hidden layers. Every neuron is drawn over the same input square, so you can watch the decision boundary bend as it trains."
+  image: img/relu-boundary-lab.png
+- path: notes/optimizer-playground.html
+  title: "Optimizer playground"
+  description: "Run different optimizers on a non-convex loss surface J(w, b) and compare the paths they take."
+  image: img/optimizer-playground.png

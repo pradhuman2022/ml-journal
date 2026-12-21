@@ -1,0 +1,394 @@
+---
+title: "Learning resources"
+subtitle: "What I'm working through, in the order I'd suggest to someone starting where I started."
+---
+
+## Mechanistic interpretability: a reading order
+
+Mechanistic interpretability is the work of figuring out how a trained model computes its answers. These are the papers I'm reading, oldest first, because each one builds on the last.
+
+1. [Zoom In: An Introduction to Circuits](https://distill.pub/2020/circuits/zoom-in/) (2020). Features and circuits, the two ideas everything else uses.
+2. [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html) (2021). The residual stream: each layer reads from and adds to a shared memory.
+3. [In-context Learning and Induction Heads](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html) (2022). Attention heads that copy repeated text.
+4. [Toy Models of Superposition](https://transformer-circuits.pub/2022/toy_model/index.html) (2022). Why one neuron often does several jobs.
+5. [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features/index.html) (2023) and [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html) (2024). Splitting mixed neurons into clean features with sparse autoencoders.
+6. [Circuit Tracing](https://transformer-circuits.pub/2025/attribution-graphs/methods.html) and [On the Biology of a Large Language Model](https://transformer-circuits.pub/2025/attribution-graphs/biology.html) (2025). Tracing which features cause an answer.
+
+## Papers behind the experiments here
+
+- [Visualizing and Understanding Recurrent Networks](https://arxiv.org/abs/1506.02078) (Karpathy, Johnson, Fei-Fei, 2015). Colouring text by single units of a character RNN. The starting point for [my RNN experiment](experiments/what-a-char-rnn-remembers.qmd).
+- [A Simple Way to Initialize Recurrent Networks of Rectified Linear Units](https://arxiv.org/abs/1504.00941) (Le, Jaitly, Hinton, 2015). One answer to the fading-memory problem.
+
+## Tools
+
+| Tool | What it is for | Works on |
+|---|---|---|
+| [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens) | Reading and patching activations, sweeps over layers and heads | Transformers |
+| [nnsight](https://github.com/ndif-team/nnsight) | Reading and changing any layer's output | Any PyTorch model |
+| [Captum](https://github.com/meta-pytorch/captum) | Attribution and ablation | Any PyTorch model |
+| [SAELens](https://github.com/jbloomAus/SAELens) | Training and analysing sparse autoencoders | Transformers |
+| [circuit-tracer](https://github.com/safety-research/circuit-tracer) | Attribution graphs from transcoder features | Models with trained transcoders |
+| [Neuronpedia](https://www.neuronpedia.org/) | Browsing features and attribution graphs in the browser | Hosted models |
+
+: {.nowrap-first tbl-colwidths="[22,50,28]"}
+
+## Courses and code
+
+- [ARENA](https://www.arena.education/). A free curriculum with a hands-on interpretability chapter. Next on my list.
+- [nanoGPT](https://github.com/karpathy/nanoGPT). The reference I compare my own small GPT against.
+- [Tiny Shakespeare](https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt). The 1.1 million letter text every model on this site is trained on.
+
+## My roadmap
+
+The 26-week plan I started this journal with: 13 stages, 10 projects and a weekend paper list, at 4 to 5 hours a day. **P1** to **P10** mark the projects.
+
+### 01 · Maths foundations ✅
+
+**Done.** Linear algebra, calculus, eigen, PCA — covered via Imperial Maths4ML.
+
+### 02 · Python & data tooling
+
+**Week 1.** Set up the workbench. NumPy/Pandas fluency.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-6}
+**Learn**
+
+1. [Kaggle — Python](https://www.kaggle.com/learn/python)
+2. [Kaggle — Pandas](https://www.kaggle.com/learn/pandas)
+3. [Karpathy — Recipe for NNs](https://karpathy.github.io/2019/04/25/recipe/) (bookmark)
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+**Build**
+
+1. Create `ml-journal` GitHub repo
+2. [100 NumPy](https://github.com/rougier/numpy-100) — first 60
+3. [100 Pandas](https://github.com/guipsamora/pandas_exercises) — first 10 sets
+::::
+
+:::::
+
+### 03 · Statistics & EDA
+
+**Weeks 2–3.** Two halves: classical stats, then ML evaluation. **P1** Titanic.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-6}
+**Week 2 — classical stats**
+
+1. [Think Stats 3e](https://allendowney.github.io/ThinkStats/index.html) ch 1–11 — read, run code, 1–2 exercises each (skip ch 12–13)
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+**Week 3 — ML evaluation**
+
+1. [Raschka — Model Evaluation pt 1–4](https://sebastianraschka.com/blog/2016/model-evaluation-selection-part1.html) (1/day)
+2. [scikit-learn — Cross-validation guide](https://scikit-learn.org/stable/modules/cross_validation.html)
+3. StatQuest — 3 videos: ROC/AUC · Confusion Matrix · Bias-Variance
+4. **P1** Titanic: EDA + 3 baselines + stratified K-fold + calibration plot
+::::
+
+:::::
+
+### 04 · Classical ML
+
+**Weeks 4–5.** scikit-learn pipelines, gradient boosting, SHAP. **P2** Tabular Kaggle top-50%.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-6}
+**Learn**
+
+1. [Kaggle — Intermediate ML](https://www.kaggle.com/learn/intermediate-machine-learning)
+2. Géron [Hands-On ML 3e](https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/) ch 1–9
+3. [Interpretable ML](https://christophm.github.io/interpretable-ml-book/) — SHAP / PDP chapters
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+**Build**
+
+1. Géron exercises ch 2, 3, 6, 7
+2. Study [XGBoost techniques](https://www.kaggle.com/code/bextuychiev/lots-of-things-you-can-do-with-xgboost)
+3. **P2** Pipeline + XGBoost + Optuna + SHAP, top-50% Kaggle Playground
+::::
+
+:::::
+
+### 05 · Deep learning & PyTorch
+
+**Weeks 6–9.** Backprop, training loops from scratch. **P3** micrograd · **P4** CIFAR-10.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-6}
+**Learn**
+
+1. [Karpathy — Zero to Hero](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) lectures 1–5
+2. Andrew Ng DL [C2](https://www.coursera.org/learn/deep-neural-network) + [C3](https://www.coursera.org/learn/machine-learning-projects) (skip C1)
+3. [learnpytorch.io](https://www.learnpytorch.io/) sections 00–04
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+**Build**
+
+1. **P3** Reimplement `micrograd` + `makemore` from blank file
+2. **P4** MNIST → FashionMNIST → CIFAR-10 ResNet, beat 92%
+3. Blog: "What I learned implementing backprop"
+::::
+
+:::::
+
+### 06 · CNNs & sequence models
+
+**Weeks 10–12.** Vision + sequences before transformers. **P5** Cassava · **P6** char-LSTM.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-6}
+**Learn**
+
+1. Andrew Ng DL [C4 CNNs](https://www.coursera.org/learn/convolutional-neural-networks) + [C5 Sequence](https://www.coursera.org/learn/nlp-sequence-models)
+2. CS231n [Assignment 2](https://cs231n.github.io/assignments2024/assignment2/)
+3. [Colah — LSTMs](https://colah.github.io/posts/2015-08-Understanding-LSTMs/)
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+**Build**
+
+1. Complete CS231n Assignment 2
+2. **P5** Kaggle [Cassava Leaf](https://www.kaggle.com/competitions/cassava-leaf-disease-classification) — timm + TTA, top 25%
+3. **P6** char-LSTM vs tiny transformer on Tiny Shakespeare
+::::
+
+:::::
+
+### 07 · Transformers & LLMs
+
+**Weeks 13–16.** Attention from scratch → fine-tune a 7B model. **P7** nanoGPT · **P8** QLoRA.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-6}
+**Learn**
+
+1. [Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)
+2. [Karpathy — Let's build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY) + [GPT-2](https://www.youtube.com/watch?v=l8pRSuU81PU)
+3. [HuggingFace NLP course](https://huggingface.co/learn/nlp-course/chapter1/1)
+4. Papers: [Attention](https://arxiv.org/abs/1706.03762) · [LoRA](https://arxiv.org/abs/2106.09685) · [QLoRA](https://arxiv.org/abs/2305.14314)
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+**Build**
+
+1. **P7** Reproduce [nanoGPT](https://github.com/karpathy/nanoGPT) on Tiny Shakespeare → TinyStories
+2. **P8** QLoRA fine-tune Mistral-7B with [TRL](https://github.com/huggingface/trl)
+3. Eval with [lm-eval-harness](https://github.com/EleutherAI/lm-evaluation-harness) + serve via [vLLM](https://docs.vllm.ai/en/latest/getting_started/quickstart.html)
+::::
+
+:::::
+
+### 08 · MLOps fundamentals
+
+**Weeks 17–18.** Versioning, pipelines, registries, CI/CD.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-6}
+**Learn**
+
+1. [Coursera — MLOps Specialization](https://www.coursera.org/specializations/machine-learning-engineering-for-production-mlops) (Andrew Ng)
+2. Chip Huyen — [Designing ML Systems](https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/)
+3. [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) modules 1–6
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+**Build**
+
+1. Dockerize Project 2; add DVC + MLflow
+2. GitHub Actions CI: lint → test → train → register
+3. Reproduce Zoomcamp module 4 on your own model
+::::
+
+:::::
+
+### 09 · Deployment, monitoring & security
+
+**Weeks 19–20.** Serve, observe, defend. **P9** full-stack production deploy.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-6}
+**Learn**
+
+1. [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/) 1–10
+2. [Evidently — ML in Production](https://www.evidentlyai.com/ml-in-production)
+3. [Google SRE — SLOs](https://sre.google/sre-book/service-level-objectives/)
+4. [OWASP ML](https://owasp.org/www-project-machine-learning-security-top-10/) + [LLM Top 10](https://genai.owasp.org/llm-top-10/)
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+**Build**
+
+1. Wrap Project 4 in FastAPI + Prometheus + Grafana
+2. Add Evidently drift report
+3. **P9** Deploy P8 LLM end-to-end on AWS EKS / SageMaker
+::::
+
+:::::
+
+### 10 · AWS MLA-C01 cert
+
+**Week 21.** Pass the AWS ML Engineer Associate exam.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-6}
+**Learn**
+
+1. [Coursera — AWS MLE Associate Exam Prep](https://www.coursera.org/learn/aws-machine-learning-engineer-associate-exam-prep) (Neal Davis, Coursera Plus) — primary
+2. [AWS Skill Builder — official prep plan](https://explore.skillbuilder.aws/learn/learning-plans/2191/standard-exam-prep-plan-aws-certified-machine-learning-engineer-associate-mla-c01-english) (free, by AWS)
+3. [Udemy — Maarek & Kane MLA-C01](https://www.udemy.com/course/aws-certified-machine-learning-engineer-associate-mla-c01/) (exam-focused alt.)
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+**Build**
+
+1. SageMaker Pipeline: preprocess → train → eval → register
+2. Bedrock + Step Functions toy app
+3. [Tutorials Dojo](https://portal.tutorialsdojo.com/courses/aws-certified-machine-learning-engineer-associate-practice-exams/) ×3 timed > 80% → schedule exam
+::::
+
+:::::
+
+### 10b · High-perf inference & distributed
+
+**Parallel, Wks 19–23.** Low latency, high throughput, multi-GPU. The Anthropic/Nvidia layer.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-6}
+**Learn**
+
+1. [Kipply — Inference arithmetic](https://kipp.ly/transformer-inference-arithmetic/)
+2. [Horace He — Making DL go brrr](https://horace.io/brrr_intro.html)
+3. [Lilian Weng — Inference optimization](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/)
+4. [MIT 6.5940 — TinyML & Efficient DL](https://efficientml.ai/)
+5. [stas00/ml-engineering handbook](https://github.com/stas00/ml-engineering)
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+**Build**
+
+1. Re-serve P8 via vLLM, benchmark p50/p99
+2. Quantize with AWQ; compare quality vs latency
+3. FSDP train on 2× GPUs, profile
+4. Convert to TensorRT-LLM + serve via Triton
+5. Publish a load-test report blog
+::::
+
+:::::
+
+### 11 · ML system design
+
+**Weeks 22–23.** Whiteboard end-to-end systems in 45 min. **P10** capstone.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-6}
+**Learn**
+
+1. Alex Xu — [ML System Design Interview](https://bytebytego.com/courses/ml-system-design-interview/)
+2. [eugeneyan/applied-ml](https://github.com/eugeneyan/applied-ml) — 3 case studies/wk
+3. [Chip Huyen — exercises](https://github.com/chiphuyen/machine-learning-systems-design)
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+**Build**
+
+1. Whiteboard 6 designs, recorded: recsys, fraud, ranking, RAG, search, fine-tune platform
+2. **P10** RAG + eval + guardrails + cost dashboard, OR merged PR to vLLM/transformers/Lightning
+::::
+
+:::::
+
+### 12 · Interviews, OSS & writing
+
+**Weeks 24–26.** Convert skill into offers.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-6}
+**Learn**
+
+1. [Chip Huyen — ML Interviews](https://huyenchip.com/ml-interviews-book/)
+2. [Neetcode 150](https://neetcode.io/roadmap)
+3. [Raschka — Ahead of AI](https://magazine.sebastianraschka.com/)
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+**Build**
+
+1. Neetcode 150 — 5/day for 4 weeks
+2. 3 blogs: paper reimpl · MLOps story · inference perf
+3. 1 merged PR to vLLM / transformers / Lightning
+4. Apply: Anthropic, Nvidia, Meta, OpenAI, DeepMind
+::::
+
+:::::
+
+### Weekend papers — 1/week
+
+Read in order within each group. 1-paragraph summary in `ml-journal`.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-4}
+**1. Transformers & LLMs**
+
+1. [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+2. [BERT](https://arxiv.org/abs/1810.04805)
+3. [GPT-3](https://arxiv.org/abs/2005.14165)
+4. [Scaling Laws](https://arxiv.org/abs/2001.08361) · [Chinchilla](https://arxiv.org/abs/2203.15556)
+5. [Mistral 7B](https://arxiv.org/abs/2310.06825)
+::::
+
+:::: {.g-col-12 .g-col-md-4}
+**2. Fine-tuning & alignment**
+
+1. [LoRA](https://arxiv.org/abs/2106.09685)
+2. [QLoRA](https://arxiv.org/abs/2305.14314)
+3. [InstructGPT](https://arxiv.org/abs/2203.02155)
+4. [DPO](https://arxiv.org/abs/2305.18290)
+5. [Constitutional AI](https://arxiv.org/abs/2212.08073)
+::::
+
+:::: {.g-col-12 .g-col-md-4}
+**3. Reasoning & agents**
+
+1. [Chain-of-Thought](https://arxiv.org/abs/2201.11903)
+2. [ReAct](https://arxiv.org/abs/2210.03629)
+3. [Tree of Thoughts](https://arxiv.org/abs/2305.10601)
+4. [RAG](https://arxiv.org/abs/2005.11401)
+::::
+
+:::: {.g-col-12 .g-col-md-4}
+**4. Efficient inference**
+
+1. [FlashAttention](https://arxiv.org/abs/2205.14135) · [FA-2](https://arxiv.org/abs/2307.08691)
+2. [vLLM / PagedAttention](https://arxiv.org/abs/2309.06180)
+3. [GPTQ](https://arxiv.org/abs/2210.17323) · [AWQ](https://arxiv.org/abs/2306.00978)
+4. [ZeRO](https://arxiv.org/abs/1910.02054)
+5. [Pope — Scaling Inference](https://arxiv.org/abs/2211.05102)
+::::
+
+:::: {.g-col-12 .g-col-md-4}
+**5. Vision & multimodal**
+
+1. [ResNet](https://arxiv.org/abs/1512.03385)
+2. [ViT](https://arxiv.org/abs/2010.11929)
+3. [CLIP](https://arxiv.org/abs/2103.00020)
+4. [Stable Diffusion](https://arxiv.org/abs/2112.10752)
+::::
+
+:::: {.g-col-12 .g-col-md-4}
+**6. Safety & systems**
+
+1. [Hidden Technical Debt](https://research.google/pubs/pub43146/)
+2. [Anthropic — Mech Interp](https://transformer-circuits.pub/2022/mech-interp-essay/index.html)
+3. [Red-Teaming LMs](https://arxiv.org/abs/2202.03286)
+4. [GCG Adversarial Suffixes](https://arxiv.org/abs/2307.15043)
+::::
+
+:::::
+
+*Build, break, write, repeat.*

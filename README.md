@@ -6,9 +6,13 @@ Public log of my journey into ML / MLOps engineering — projects, paper notes, 
 
 ## Structure
 
-- `docs/` — public-facing site (served via GitHub Pages)
-- `notes/` — raw learning notes (papers, courses, weekly logs)
+- `notes/` — the notebooks, with their saved outputs
+- `experiments/` — write-ups of the experiments
+- `blog/` — blog posts
 - `projects/` — code for P1 through P10
+- `docs/` — the built site (served via GitHub Pages; generated, do not edit by hand)
+
+The site is built with [Quarto](https://quarto.org): `quarto preview` to view it locally, `quarto render` to build it. Setup, commands and how to add content are in [instructions.md](instructions.md).
 
 ## Roadmap progress
 

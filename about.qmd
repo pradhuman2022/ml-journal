@@ -1,0 +1,20 @@
+---
+title: "About"
+toc: false
+---
+
+This is a public journal of learning machine learning by building things.
+
+I write each model from a blank file, train it, and then test what it learned. The write-ups under [Experiments](experiments/index.qmd) are the results. The [Notebooks](notes.qmd) are the working: every page there is a notebook exactly as I ran it.
+
+I'm working toward ML research engineering, with a focus on interpretability: understanding what happens inside a trained model.
+
+## How I work
+
+- **From scratch first.** I write the model myself before I use a library for it.
+- **Small enough to understand.** The largest model in the experiments has under a million parameters.
+- **Say where it stops.** Every write-up ends with the limits of the result.
+
+## Links
+
+- Code and notebooks: [github.com/pradhuman2022/ml-journal](https://github.com/pradhuman2022/ml-journal)

@@ -1,0 +1,12 @@
+---
+title: "Blog"
+subtitle: "Explanations and notes from what I'm learning."
+toc: false
+listing:
+  contents: "*.qmd"
+  type: default
+  sort: "date desc"
+  categories: true
+  fields: [image, date, title, description, categories]
+  image-height: 170px
+---

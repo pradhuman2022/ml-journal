@@ -1,0 +1,29 @@
+---
+title: "Notebooks"
+subtitle: "From-scratch builds and study notes. Each page is the notebook as I ran it, with its outputs."
+toc: false
+listing:
+  - id: interactive
+    contents: interactive.yml
+    type: grid
+    grid-columns: 2
+    fields: [image, title, description]
+    sort: false
+    image-height: 210px
+  - id: notebooks
+    contents: notebooks.yml
+    type: default
+    fields: [title, description, categories]
+    sort: false
+    categories: true
+---
+
+## Interactive
+
+::: {#interactive}
+:::
+
+## Notebooks
+
+::: {#notebooks}
+:::
