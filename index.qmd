@@ -1,28 +1,37 @@
 ---
-title: "Small models, built from scratch and taken apart"
+title: "About me"
 toc: false
-listing:
-  - id: featured
-    contents: featured.yml
-    type: grid
-    grid-columns: 3
-    fields: [image, title, description]
-    sort: false
-    image-height: 170px
 ---
 
 ::: {.lead}
-I'm learning machine learning by writing models from a blank file, training them, and then opening them up to see what they learned. This is the journal.
+I'm Pradhuman Shankar, a software engineer in India. I build backend systems that stay up under load, make fun side projects, and research how machine-learning models work on the inside.
 :::
 
-## Start here
+[GitHub](https://github.com/pradhuman2022) · [LinkedIn](https://www.linkedin.com/in/kan12693) · [AFVURE](https://pradhuman2022.github.io/afvure/)
 
-::: {#featured}
-:::
+## About
 
-## What's in the journal
+I build backend and distributed systems that other teams rely on. Since 2019 I have worked on high-traffic services at Amazon, Tokopedia and Salesforce, from peak-season e-commerce to a security service that handles hundreds of millions of requests a week. My focus is reliability: services that keep working when their dependencies fail, limits found by load testing instead of guessing, and critical systems moved to new platforms without downtime.
 
-- **[Experiments](experiments/index.qmd).** One question each, with the finding, the evidence and the limits.
-- **[Blog](blog/index.qmd).** Explanations and notes from what I'm learning.
-- **[Notebooks](notes.qmd).** The from-scratch builds and study notes, 13 so far, plus two interactive pages.
-- **[Learning resources](resources.qmd).** The papers, tools and courses I'm working through.
+Security and cloud infrastructure are my day-to-day. I work on public key infrastructure, the systems that issue and manage digital certificates, including early work on post-quantum cryptography. What I build runs on AWS and Kubernetes, is managed as code, and is mine to support in production.
+
+Machine learning is the newer part of my work. I have built applied AI tools on the job, including a hackathon-winning risk model and an AI agent my team uses every week, and in this journal I build models from scratch and study what they learn. I am moving toward ML research engineering, where I can bring both sides: training and understanding models, and building the reliable, secure systems they run in.
+
+## Skills
+
+| Area | What I've worked with |
+|---|---|
+| Languages | Java, Go, Python, TypeScript, JavaScript, HTML, Bash. Spring Boot and React. JUnit and Mockito for tests. |
+| Problem solving | Data structures and algorithms |
+| System design | Low-level design patterns, API design, microservice and cloud design patterns, multi-tenant design |
+| Distributed systems | High availability, static stability (a service keeps working when what it depends on fails), capacity planning, load testing to failure, load shedding, autoscaling, multi-zone placement, distributed caching, fixing race conditions |
+| Cloud (AWS) | DynamoDB, S3, KMS, EKS, ECS, EC2, Lambda, RDS, IAM, VPC and VPC peering, Transit Gateway, Private CA, Athena, CloudWatch, CloudFront, Route 53, API Gateway |
+| Infrastructure | Kubernetes, Docker, Helm, Istio service mesh, Terraform, AWS CDK, Puppet, Jenkins, CI/CD, Grafana, Splunk |
+| Data stores | DynamoDB, PostgreSQL, Redis, Elasticsearch, ZooKeeper |
+| Security | PKI, X.509 certificate lifecycle, certificate revocation lists (CRL), trust stores, code signing, mTLS, AES-GCM, post-quantum cryptography (ML-KEM, ML-DSA) |
+| Machine learning | PyTorch. Neural networks written from scratch, with backpropagation, regularisation and batch norm. RNNs, attention and a small GPT. Transformer pre-training, fine-tuning with QLoRA, distributed training. System 1 models and latent space reasoning. Reinforcement learning (DQN, PPO, GRPO). Graph neural networks. XGBoost and scikit-learn. |
+| Interpretability | Forward hooks, ablation, linear probes and minimal-pair tests, plus a small Streamlit lab I wrote for looking inside my own models |
+| AI agents | RAG and LLM agents. Agents that read code and must point at a real line for every claim, with a second agent that checks them. |
+| Tools | Git, GitHub Actions, Jupyter, Quarto, MLflow, Streamlit, Tree-sitter |
+
+: {.nowrap-first tbl-colwidths="[24,76]"}

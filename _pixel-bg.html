@@ -1,0 +1,7 @@
+<script type="module">
+  // The 3D background is decoration: load it after the page, and only where there is room to see it.
+  if (matchMedia('(min-width: 768px)').matches) {
+    const root = document.querySelector('meta[name="quarto:offset"]')?.content || './';
+    import(new URL(root + 'js/pixel-bg.js', document.baseURI).href);
+  }
+</script>

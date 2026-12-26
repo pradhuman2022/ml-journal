@@ -10,6 +10,12 @@ listing:
     fields: [image, title, description]
     sort: false
     image-height: 210px
+  - id: models
+    contents: models.yml
+    type: default
+    fields: [title, description, categories]
+    sort: false
+    categories: true
   - id: notebooks
     contents: notebooks.yml
     type: default
@@ -21,6 +27,13 @@ listing:
 ## Interactive
 
 ::: {#interactive}
+:::
+
+## Trained models
+
+Models I trained and published. Each link opens the model's page on Hugging Face.
+
+::: {#models}
 :::
 
 ## Notebooks

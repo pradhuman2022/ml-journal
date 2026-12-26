@@ -4,7 +4,6 @@ project:
   post-render: scripts/post_render.py
   render:
     - index.qmd
-    - about.qmd
     - notes.qmd
     - resources.qmd
     - experiments/
@@ -14,14 +13,19 @@ project:
     - notes/*.png              # pictures next to the notebooks; Quarto misses ones placed with an <img> tag
     - notes/optimizer-playground.html
     - notes/relu-boundary-lab.html
+    - js/pixel-bg.js             # the moving background, and the three.js and font files it and the theme need
+    - vendor/three/*
+    - fonts/PixelifySans-OFL.txt    # the font licence; Quarto copies the font itself because styles.scss names it
 
 website:
   title: "ml-journal"
   description: "Small models built from scratch, then taken apart to see what they learned."
-  site-url: https://pradhuman2022.github.io/ml-journal/
-  repo-url: https://github.com/pradhuman2022/ml-journal
+  site-url: https://pradhuman2022.github.io/
+  repo-url: https://github.com/pradhuman2022/pradhuman2022.github.io
   navbar:
     left:
+      - text: About
+        href: index.qmd
       - text: Experiments
         href: experiments/index.qmd
       - text: Blog
@@ -30,18 +34,18 @@ website:
         href: notes.qmd
       - text: Learning resources
         href: resources.qmd
-      - text: About
-        href: about.qmd
     right:
       - icon: github
-        href: https://github.com/pradhuman2022/ml-journal
-        aria-label: The ml-journal repository on GitHub
+        href: https://github.com/pradhuman2022/pradhuman2022.github.io
+        aria-label: This site's repository on GitHub
   page-footer:
-    center: "Built with Quarto. Code and notebooks are on [GitHub](https://github.com/pradhuman2022/ml-journal)."
+    center: "Built with Quarto. Code and notebooks are on [GitHub](https://github.com/pradhuman2022/pradhuman2022.github.io)."
 
 format:
   html:
-    theme: [litera, styles.scss]
+    theme: [cyborg, styles.scss]   # a dark base; styles.scss turns it into the pixel theme
+    highlight-style: monochrome    # code in black and white, like the rest of the site
+    include-after-body: _pixel-bg.html
     toc: true
     code-copy: true
     link-external-newwindow: true
