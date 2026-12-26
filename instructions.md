@@ -45,14 +45,14 @@ Run `quarto` from the repository root. Render the whole site, not a single file:
 | Path | What it is |
 |---|---|
 | `_quarto.yml` | Site settings: the tabs, the theme, which files are built. |
-| `styles.scss` | The site's own styling. |
-| `index.qmd` | Home page. Its three cards come from `featured.yml`. |
+| `styles.scss` | The site's own styling: the dark pixel theme. The palette is at the top. |
+| `js/pixel-bg.js`, `_pixel-bg.html` | The moving 3D background and the snippet that loads it on every page. It needs `vendor/three/` (three.js) and the theme needs `fonts/`. All are listed under `resources:` in `_quarto.yml`. |
+| `index.qmd` | Home page and About tab in one: the owner's introduction (name, work, skills). Its three cards come from `featured.yml`. |
 | `experiments/` | One write-up per `.qmd` file. `index.qmd` is the list page. |
 | `blog/` | One blog post per `.qmd` file. `index.qmd` is the list page. |
 | `notes/` | The notebooks (`.ipynb`), their pictures, and two hand-written interactive pages (`.html`). |
-| `notes.qmd` | The Notebooks tab. Its lists come from `notebooks.yml` and `interactive.yml`. |
+| `notes.qmd` | The Notebooks tab. Its lists come from `notebooks.yml`, `interactive.yml` and `models.yml`. |
 | `resources.qmd` | The Learning resources tab, including the roadmap. |
-| `about.qmd` | The About tab. |
 | `notes/models/` | Trained models saved by the notebooks. Committed. Do not retrain or overwrite them. |
 | `scripts/post_render.py` | Runs after every build: removes folder paths of the author's machine from the pages and adds `docs/.nojekyll`. |
 | `docs/` | The built site. Generated and committed. Do not edit by hand. |
@@ -108,6 +108,10 @@ categories: [learning]
 
 Add `draft: true` while a post is unfinished. A draft is left out of the list, the search and the built page until that line is removed.
 
+### A trained model on Hugging Face
+
+Add an entry to `models.yml`, with the model page's address as `path`. Take every number from the model card or its `results.json`.
+
 ### A paper, tool or course
 
 Add a line to the matching section of `resources.qmd`.
@@ -129,7 +133,8 @@ Edit `featured.yml`. Keep it to three cards.
 - **Check `git status` first and leave the owner's uncommitted changes alone.**
 - **Report only what was measured.** Every number in a write-up must come from a run, and the write-up says which. Mark an untested explanation as untested. End with the limits of the result.
 - **Write plainly.** First person, short sentences, no hype. A reader with a minute should get the finding from the first screen.
-- **Do not add personal details** (full name, email, phone, employer) to the site unless the owner asks. The repository is public.
+- **Personal details stay on `index.qmd`**, which the owner asked for. Do not add others (email, phone, address) or copy them to other pages unless the owner asks. The repository is public.
+- **Text never sits on the moving background.** It goes in a solid box (`main.content` and the table of contents already are). Keep the background still for people who ask for less motion, and keep three.js and the font served from this site, not from another server.
 - **Do not commit or push unless the owner asks.** Work on a branch, never directly on `main`. The owner reviews before anything is committed.
 - **`notes/optimizer-playground.html` and `notes/relu-boundary-lab.html` are hand-written.** They have no notebook. Do not regenerate or delete them, and keep them under `resources:` in `_quarto.yml`.
 

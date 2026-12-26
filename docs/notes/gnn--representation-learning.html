@@ -78,10 +78,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-8abc13421534bb2d07104ae5b08ce93d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-81fce9379a94090c3a2b77b420d51d7c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d2d02352241652a7116ce66d2623633a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -159,6 +159,10 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../experiments/index.html"> 
 <span class="menu-text">Experiments</span></a>
   </li>  
@@ -174,14 +178,10 @@ window.Quarto = {
     <a class="nav-link" href="../resources.html"> 
 <span class="menu-text">Learning resources</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../about.html"> 
-<span class="menu-text">About</span></a>
-  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/pradhuman2022/ml-journal"> <i class="bi bi-github" role="img" aria-label="The ml-journal repository on GitHub">
+    <a class="nav-link" href="https://github.com/pradhuman2022/pradhuman2022.github.io"> <i class="bi bi-github" role="img" aria-label="This site's repository on GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -1116,6 +1116,13 @@ Running t-SNE...</code></pre>
 </section>
 
 </main> <!-- /main -->
+<script type="module">
+  // The 3D background is decoration: load it after the page, and only where there is room to see it.
+  if (matchMedia('(min-width: 768px)').matches) {
+    const root = document.querySelector('meta[name="quarto:offset"]')?.content || './';
+    import(new URL(root + 'js/pixel-bg.js', document.baseURI).href);
+  }
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1240,7 +1247,7 @@ Running t-SNE...</code></pre>
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/pradhuman2022\.github\.io\/ml-journal\/");
+        var filterRegex = new RegExp("https:\/\/pradhuman2022\.github\.io\/");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the
@@ -1674,7 +1681,7 @@ Running t-SNE...</code></pre>
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Built with Quarto. Code and notebooks are on <a href="https://github.com/pradhuman2022/ml-journal">GitHub</a>.</p>
+<p>Built with Quarto. Code and notebooks are on <a href="https://github.com/pradhuman2022/pradhuman2022.github.io">GitHub</a>.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

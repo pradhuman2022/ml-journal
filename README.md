@@ -2,7 +2,7 @@
 
 Public log of my journey into ML / MLOps engineering — projects, paper notes, weekly progress.
 
-**Live site:** https://pradhuman2022.github.io/ml-journal/
+**Live site:** https://pradhuman2022.github.io/
 
 ## Structure
 

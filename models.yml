@@ -1,0 +1,4 @@
+- path: https://huggingface.co/Prady0909/LunarLanderV3
+  title: "PPO agent for LunarLander-v3"
+  description: "A reinforcement-learning agent trained with Stable-Baselines3 to land the craft. Mean reward 250.34 ± 12.69 over 10 evaluation episodes, where 200 counts as solved. The weights and a replay video are on Hugging Face, and the training notebook is in the list below."
+  categories: [reinforcement learning]

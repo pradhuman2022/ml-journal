@@ -1,87 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes/walmart-data.html</loc>
-    <lastmod>2026-06-25T10:22:33.549Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/walmart-data.html</loc>
+    <lastmod>2026-06-25T10:22:33.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes/smol-rnn.html</loc>
-    <lastmod>2026-12-20T12:04:30.839Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/smol-rnn.html</loc>
+    <lastmod>2026-12-26T12:08:54.799Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes/pca-implementation-.html</loc>
-    <lastmod>2026-06-18T14:59:21.690Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/q-learning-frozenlake-taxi.html</loc>
+    <lastmod>2026-12-25T13:34:23.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes/gnn--message-passing-.html</loc>
-    <lastmod>2026-12-15T17:50:49.671Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/lunar-lander-ppo.html</loc>
+    <lastmod>2026-12-22T13:19:44.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes/GraphFeatureDesign.html</loc>
-    <lastmod>2026-12-21T14:19:51.779Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/gnn--message-passing-.html</loc>
+    <lastmod>2026-12-15T17:50:49.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes/DeepLNetwork13.html</loc>
-    <lastmod>2026-12-12T18:20:11.996Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/GraphFeatureDesign.html</loc>
+    <lastmod>2026-12-21T14:19:51.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes/DNN-with-optimisers.html</loc>
-    <lastmod>2026-12-12T18:20:11.995Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/DeepLNetwork13.html</loc>
+    <lastmod>2026-12-12T18:20:11.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/blog/index.html</loc>
-    <lastmod>2026-12-21T14:45:54.052Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/DNN-with-optimisers.html</loc>
+    <lastmod>2026-12-12T18:20:11.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/experiments/does-attention-help-an-rnn.html</loc>
-    <lastmod>2026-12-21T14:15:43.349Z</lastmod>
+    <loc>https://pradhuman2022.github.io/blog/index.html</loc>
+    <lastmod>2026-12-21T14:45:54.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/resources.html</loc>
-    <lastmod>2026-12-21T14:33:46.510Z</lastmod>
+    <loc>https://pradhuman2022.github.io/experiments/does-attention-help-an-rnn.html</loc>
+    <lastmod>2026-12-21T14:15:43.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/about.html</loc>
-    <lastmod>2026-12-21T14:16:30.352Z</lastmod>
+    <loc>https://pradhuman2022.github.io/resources.html</loc>
+    <lastmod>2026-12-21T14:33:46.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/index.html</loc>
-    <lastmod>2026-12-21T14:45:54.070Z</lastmod>
+    <loc>https://pradhuman2022.github.io/index.html</loc>
+    <lastmod>2026-12-26T12:08:53.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes.html</loc>
-    <lastmod>2026-12-21T14:16:30.352Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes.html</loc>
+    <lastmod>2026-12-22T13:17:56.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/experiments/what-a-char-rnn-remembers.html</loc>
-    <lastmod>2026-12-21T14:15:14.510Z</lastmod>
+    <loc>https://pradhuman2022.github.io/experiments/what-a-char-rnn-remembers.html</loc>
+    <lastmod>2026-12-21T14:15:14.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/experiments/index.html</loc>
-    <lastmod>2026-12-21T14:15:14.510Z</lastmod>
+    <loc>https://pradhuman2022.github.io/experiments/index.html</loc>
+    <lastmod>2026-12-21T14:15:14.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes/DeepLNetwork.html</loc>
-    <lastmod>2026-12-12T18:20:11.995Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/DeepLNetwork.html</loc>
+    <lastmod>2026-12-12T18:20:11.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes/FunctionPlotting.html</loc>
-    <lastmod>2026-06-15T06:44:54.984Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/FunctionPlotting.html</loc>
+    <lastmod>2026-06-15T06:44:54.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes/featurescaling.html</loc>
-    <lastmod>2026-06-15T21:05:19.262Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/featurescaling.html</loc>
+    <lastmod>2026-06-15T21:05:19.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes/gnn--representation-learning.html</loc>
-    <lastmod>2026-07-01T11:10:05.013Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/gnn--representation-learning.html</loc>
+    <lastmod>2026-07-01T11:10:05.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes/smol-chatgpt.html</loc>
-    <lastmod>2026-12-19T18:48:39.388Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/pca-implementation-.html</loc>
+    <lastmod>2026-06-18T14:59:21.000Z</lastmod>
   </url>
   <url>
-    <loc>https://pradhuman2022.github.io/ml-journal/notes/the-thresholds.html</loc>
-    <lastmod>2026-06-18T13:21:34.913Z</lastmod>
+    <loc>https://pradhuman2022.github.io/notes/smol-chatgpt.html</loc>
+    <lastmod>2026-12-26T12:08:54.817Z</lastmod>
+  </url>
+  <url>
+    <loc>https://pradhuman2022.github.io/notes/the-thresholds.html</loc>
+    <lastmod>2026-06-18T13:21:34.000Z</lastmod>
   </url>
 </urlset>

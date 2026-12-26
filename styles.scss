@@ -1,32 +1,125 @@
-/*-- scss:rules --*/
-// A reading column like an article page, not a docs page.
-main.content { font-size: 1.06rem; line-height: 1.7; }
-h1.title { font-weight: 700; letter-spacing: -0.01em; }
-.lead { font-size: 1.3rem; line-height: 1.5; color: #444; max-width: 40em; }
+/*-- scss:defaults --*/
+// Black-and-white pixel theme: black page, white text, greys in between. The whole palette is here.
+$bg:    #000;      // page
+$panel: #0f0f0f;   // boxes that hold text
+$well:  #060606;   // code blocks
+$line:  #3a3a3a;   // borders
+$ink:   #ededed;   // text
+$dim:   #a6a6a6;   // secondary text
+$hi:    #fff;      // links and highlights
+$pixel: "Pixelify Sans", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-// Listing cards: a quiet border that lifts on hover.
-.quarto-grid-item, .quarto-post { border-radius: 10px; transition: box-shadow .15s ease; }
-.quarto-grid-item:hover { box-shadow: 0 4px 18px rgba(0, 0, 0, .10); }
+$web-font-path: false;      // no fonts from another company's server; the pixel font is in fonts/
+$enable-rounded: false;     // square corners everywhere
+$body-bg: $bg;
+$body-color: $ink;
+$link-color: $hi;
+$primary: $hi;
+$border-color: $line;
+$text-muted: $dim;
+$headings-font-family: $pixel;
+$headings-color: #fff;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$navbar-bg: $panel;
+$navbar-fg: $dim;            // grey tabs, so the white one (the open tab, or the one under the pointer) stands out
+$navbar-hl: $hi;
+$footer-bg: $panel;
+$footer-fg: $dim;
+$code-color: $ink;
+$code-bg: #1e1e1e;
+$code-block-bg: $well;
+$table-border-color: $line;
+$input-bg: $well;            // these five colour the search box and its results
+$input-color: $ink;
+$input-border-color: $line;
+$popover-bg: $panel;
+$popover-body-color: $ink;
+
+/*-- scss:rules --*/
+@font-face { font-family: "Pixelify Sans"; src: url("fonts/PixelifySans-latin.woff2") format("woff2");
+  font-weight: 400 700; font-display: swap; }
+
+// Background. The grid is the still version; js/pixel-bg.js draws the moving one over it where it can.
+body { background-image: linear-gradient(#262626 1px, transparent 1px), linear-gradient(90deg, #262626 1px, transparent 1px);
+  background-size: 8px 8px; }
+#pixel-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; image-rendering: pixelated; }
+::selection { background: $hi; color: $bg; }
+.aa-DetachedOverlay { background-color: rgba($bg, .8); }   // the page behind the open search box goes dark, not grey
+
+// Text sits in solid boxes, so the moving background never runs behind it.
+@mixin panel { background: $panel; border: 2px solid $line; box-shadow: 6px 6px 0 #000; }
+main.content { @include panel; padding: 1.5rem 2rem 2rem; font-size: 1.04rem; line-height: 1.7; }
+#quarto-margin-sidebar nav#TOC { @include panel; padding: .9rem 1rem; }
+#toc-title { font-family: $pixel; }
+// On list pages the margin holds the category list, with no box of its own.
+#quarto-margin-sidebar:has(.quarto-listing-category) { @include panel; align-self: start; padding: .9rem 1rem; }
+@media (max-width: 767px) { main.content { padding: 1rem; box-shadow: none; } }
+
+// Pixel font for names and labels; body text stays in a plain font so long pages are easy to read.
+.navbar-brand, .navbar-nav .nav-link, .listing-category, .quarto-category, .btn, thead th, .nav-footer { font-family: $pixel; }
+.navbar { border-bottom: 2px solid $line; }
+.navbar-brand { font-size: 1.4rem; color: $hi !important; }
+.nav-footer { border-top: 2px solid $line; }
+h1.title { font-size: clamp(1.5rem, 4.5vw, 2.8rem); line-height: 1.15; text-shadow: 3px 3px 0 #000; }
+h2 { border-bottom: 2px solid $line; padding-bottom: .35rem; margin-top: 2.2rem; }
+h2::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .5em; background: $hi; }
+.lead { font-size: 1.25rem; line-height: 1.5; color: #cfcfcf; max-width: 40em; }
+hr { border-top: 2px dashed $line; opacity: 1; }
+blockquote { border-left: 4px solid $hi; color: $dim; }
+
+// Links in running text flip to a solid block on hover, like a menu cursor.
+main.content :is(p, li, td) a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+main.content :is(p, li, td) a:hover { background: $hi; color: $bg; text-decoration: none; }
+
+// Listing cards: a hard shadow, and a one-step jump on hover.
+.quarto-grid-item { @include panel; box-shadow: 4px 4px 0 #000; }
+.quarto-grid-item:hover { border-color: $hi; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #000; }
+.quarto-grid-item .card-title, .quarto-post .listing-title { font-family: $pixel; color: #fff; }
+.quarto-grid-item .card-title { margin-bottom: .5rem; }
 .quarto-grid-item .card-img-top, .quarto-post .thumbnail img { object-fit: cover; object-position: top left; }
+.quarto-post { border-bottom: 2px solid $line; }
+div.quarto-post .listing-title a { color: $hi; }
+div.quarto-post .listing-title a:hover { background: $hi; color: $bg; }
+.listing-category, .quarto-category { border: 2px solid $line; color: $dim; }
+:is(div.quarto-post, .quarto-grid-item) .listing-categories .listing-category { color: $dim; border-color: $dim; }   // Quarto's own grey for these tags is slightly blue
+
+// Code and tables.
+div.sourceCode, pre { border: 2px solid $line; }
+table { font-size: .95rem; }
+thead th { color: #fff; }
+.btn { border-width: 2px; }
+
+// Charts were drawn for a white page: give every picture a white backing and a frame.
+main.content img { max-width: 100%; height: auto; background: #fff; border: 2px solid $line; }
+
+// The notebooks were written for a white page. Text that brings its own light background keeps dark letters,
+// and the four terminal colours that are too dark to read on this page get lighter ones.
+:is(main.content, #TOC) [style*="background-color"] { color: #111; }
+@each $from, $to in ("0,0,255": #8ab4ff, "175,0,0": #ff7b72, "175,0,255": #d2a8ff, "0,135,0": #56d364) {
+  .cell-output [style*="color:rgb(#{$from})"] { color: $to !important; }
+}
 
 // Text coloured by one hidden unit (used in the experiment write-ups).
-.unit-view { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .95rem; line-height: 1.9;
-  white-space: pre-wrap; padding: 1rem 1.25rem; border: 1px solid #e5e5e5; border-radius: 10px; overflow-x: auto; }
+.unit-view { font-family: $font-family-monospace; font-size: .95rem; line-height: 1.9; color: #fff;
+  white-space: pre-wrap; padding: 1rem 1.25rem; background: $well; border: 2px solid $line; overflow-x: auto; }
 
 // Key findings box at the top of a write-up.
-.callout-finding { border-left: 4px solid #2a7ae2; background: #f5f9ff; padding: .9rem 1.2rem; border-radius: 6px; margin: 1.2rem 0 1.6rem; }
+.callout-finding { border: 2px solid $hi; border-left-width: 6px; background: rgba($hi, .07); padding: .9rem 1.2rem; margin: 1.2rem 0 1.6rem; }
 .callout-finding p:last-child, .callout-finding ul:last-child { margin-bottom: 0; }
-table { font-size: .95rem; }
 
-// Lists read in the same serif as paragraphs (the theme sets it on <p> only).
-main.content li { font-family: Georgia, Cambria, "Times New Roman", Times, serif; }
-// The notebook list has no dates, so drop the empty date column.
-#listing-notebooks .metadata { display: none; }
+// The notebook and model lists have no dates, so drop the empty date column.
+#listing-notebooks .metadata, #listing-models .metadata { display: none; }
 // Tables whose first column is a short name: keep the name on one line (phones were splitting it mid-word).
 .nowrap-first td:first-child { white-space: nowrap; }
 // On phones a wide table scrolls inside its own box, so the page never scrolls sideways.
 @media (max-width: 767px) { main.content table { display: block; overflow-x: auto; } }
-// Same rule for the rest: pictures shrink to the column, long formulas scroll, long code words wrap.
-main.content img { max-width: 100%; height: auto; }
+// A word too long for the column (a web address, a row of underscores) breaks instead of pushing the page sideways.
+main.content :is(p, li, h1, h2, h3, h4) { overflow-wrap: break-word; }
+// A formula inside a sentence cannot wrap. If it is wider than the column, its paragraph or list scrolls, not the page.
+main.content :is(p, ul, ol):has(mjx-container) { overflow-x: auto; overflow-y: hidden; }
+// Boxes a notebook sizes by hand stay inside the column too.
+main.content [style*="inline-block"] { max-width: 100%; box-sizing: border-box; }
+// Same rule for the rest: long formulas scroll, long code words wrap.
 main.content mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 main.content :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }

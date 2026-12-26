@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Small models, built from scratch and taken apart – ml-journal</title>
+<title>About me – ml-journal</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,8 +36,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<script src="site_libs/quarto-listing/list.min.js"></script>
-<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -45,10 +43,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-8abc13421534bb2d07104ae5b08ce93d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-81fce9379a94090c3a2b77b420d51d7c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d2d02352241652a7116ce66d2623633a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,59 +74,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script>
 
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-featured .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-image','listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-featured'] = new List('listing-featured', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-  </script>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -149,6 +95,10 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./experiments/index.html"> 
 <span class="menu-text">Experiments</span></a>
   </li>  
@@ -164,14 +114,10 @@ window.Quarto = {
     <a class="nav-link" href="./resources.html"> 
 <span class="menu-text">Learning resources</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./about.html"> 
-<span class="menu-text">About</span></a>
-  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/pradhuman2022/ml-journal"> <i class="bi bi-github" role="img" aria-label="The ml-journal repository on GitHub">
+    <a class="nav-link" href="https://github.com/pradhuman2022/pradhuman2022.github.io"> <i class="bi bi-github" role="img" aria-label="This site's repository on GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -193,7 +139,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Small models, built from scratch and taken apart</h1>
+<h1 class="title">About me</h1>
 </div>
 
 
@@ -211,78 +157,91 @@ window.Quarto = {
 
 
 <div class="lead">
-<p>I’m learning machine learning by writing models from a blank file, training them, and then opening them up to see what they learned. This is the journal.</p>
+<p>I’m Pradhuman Shankar, a software engineer in India. I build backend systems that stay up under load, make fun side projects, and research how machine-learning models work on the inside.</p>
 </div>
-<section id="start-here" class="level2">
-<h2 class="anchored" data-anchor-id="start-here">Start here</h2>
-<div id="listing-featured" class="quarto-listing quarto-listing-container-grid">
-<div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="aW50ZXJwcmV0YWJpbGl0eSUyQ1JOTiUyQ2F0dGVudGlvbg==" data-listing-date-sort="1797791400000" data-listing-file-modified-sort="1797862514510" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1784">
-<a href="./experiments/what-a-char-rnn-remembers.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="experiments/img/unit18.png" class="thumbnail-image card-img" style="height: 170px;" alt="A passage of Shakespeare with each letter coloured by one hidden unit.">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-What does a character-level RNN keep track of?
-</h5>
-<div class="card-text listing-description">
-<p>Sixty facts about the text, four models, three tests each. Near facts are stored, far ones are not, and stored is not the same as used.</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="Uk5OJTJDYXR0ZW50aW9uJTJDdHJhaW5pbmc=" data-listing-date-sort="1797705000000" data-listing-file-modified-sort="1797862543349" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="636">
-<a href="./experiments/does-attention-help-an-rnn.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="experiments/img/gradient-reach.png" class="thumbnail-image card-img" style="height: 170px;" alt="Gradient size against distance back: the plain RNN falls off a cliff, the attention models stay flat.">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Does attention help an RNN?
-</h5>
-<div class="card-text listing-description">
-<p>The training signal reaches 100 letters back instead of 10. The loss moves by 0.009. Why.</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="2">
-<a href="notes/relu-boundary-lab.html" class="quarto-grid-link no-external-icon">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="img/relu-boundary-lab.png" class="thumbnail-image card-img" style="height: 170px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-ReLU boundary lab
-</h5>
-<div class="card-text listing-description">
-<p>Interactive: watch every neuron of a small ReLU network bend the decision boundary as it trains.</p>
-</div>
-</div>
-</div></a>
-</div>
-</div>
-<div class="listing-no-matching d-none">No matching items</div>
-</div>
+<p><a href="https://github.com/pradhuman2022">GitHub</a> · <a href="https://www.linkedin.com/in/kan12693">LinkedIn</a> · <a href="https://pradhuman2022.github.io/afvure/">AFVURE</a></p>
+<section id="about" class="level2">
+<h2 class="anchored" data-anchor-id="about">About</h2>
+<p>I build backend and distributed systems that other teams rely on. Since 2019 I have worked on high-traffic services at Amazon, Tokopedia and Salesforce, from peak-season e-commerce to a security service that handles hundreds of millions of requests a week. My focus is reliability: services that keep working when their dependencies fail, limits found by load testing instead of guessing, and critical systems moved to new platforms without downtime.</p>
+<p>Security and cloud infrastructure are my day-to-day. I work on public key infrastructure, the systems that issue and manage digital certificates, including early work on post-quantum cryptography. What I build runs on AWS and Kubernetes, is managed as code, and is mine to support in production.</p>
+<p>Machine learning is the newer part of my work. I have built applied AI tools on the job, including a hackathon-winning risk model and an AI agent my team uses every week, and in this journal I build models from scratch and study what they learn. I am moving toward ML research engineering, where I can bring both sides: training and understanding models, and building the reliable, secure systems they run in.</p>
 </section>
-<section id="whats-in-the-journal" class="level2">
-<h2 class="anchored" data-anchor-id="whats-in-the-journal">What’s in the journal</h2>
-<ul>
-<li><strong><a href="./experiments/index.html">Experiments</a>.</strong> One question each, with the finding, the evidence and the limits.</li>
-<li><strong><a href="./blog/index.html">Blog</a>.</strong> Explanations and notes from what I’m learning.</li>
-<li><strong><a href="./notes.html">Notebooks</a>.</strong> The from-scratch builds and study notes, 13 so far, plus two interactive pages.</li>
-<li><strong><a href="./resources.html">Learning resources</a>.</strong> The papers, tools and courses I’m working through.</li>
-</ul>
-
+<section id="skills" class="level2">
+<h2 class="anchored" data-anchor-id="skills">Skills</h2>
+<table class="nowrap-first caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 76%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>What I’ve worked with</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Languages</td>
+<td>Java, Go, Python, TypeScript, JavaScript, HTML, Bash. Spring Boot and React. JUnit and Mockito for tests.</td>
+</tr>
+<tr class="even">
+<td>Problem solving</td>
+<td>Data structures and algorithms</td>
+</tr>
+<tr class="odd">
+<td>System design</td>
+<td>Low-level design patterns, API design, microservice and cloud design patterns, multi-tenant design</td>
+</tr>
+<tr class="even">
+<td>Distributed systems</td>
+<td>High availability, static stability (a service keeps working when what it depends on fails), capacity planning, load testing to failure, load shedding, autoscaling, multi-zone placement, distributed caching, fixing race conditions</td>
+</tr>
+<tr class="odd">
+<td>Cloud (AWS)</td>
+<td>DynamoDB, S3, KMS, EKS, ECS, EC2, Lambda, RDS, IAM, VPC and VPC peering, Transit Gateway, Private CA, Athena, CloudWatch, CloudFront, Route 53, API Gateway</td>
+</tr>
+<tr class="even">
+<td>Infrastructure</td>
+<td>Kubernetes, Docker, Helm, Istio service mesh, Terraform, AWS CDK, Puppet, Jenkins, CI/CD, Grafana, Splunk</td>
+</tr>
+<tr class="odd">
+<td>Data stores</td>
+<td>DynamoDB, PostgreSQL, Redis, Elasticsearch, ZooKeeper</td>
+</tr>
+<tr class="even">
+<td>Security</td>
+<td>PKI, X.509 certificate lifecycle, certificate revocation lists (CRL), trust stores, code signing, mTLS, AES-GCM, post-quantum cryptography (ML-KEM, ML-DSA)</td>
+</tr>
+<tr class="odd">
+<td>Machine learning</td>
+<td>PyTorch. Neural networks written from scratch, with backpropagation, regularisation and batch norm. RNNs, attention and a small GPT. Transformer pre-training, fine-tuning with QLoRA, distributed training. System 1 models and latent space reasoning. Reinforcement learning (DQN, PPO, GRPO). Graph neural networks. XGBoost and scikit-learn.</td>
+</tr>
+<tr class="even">
+<td>Interpretability</td>
+<td>Forward hooks, ablation, linear probes and minimal-pair tests, plus a small Streamlit lab I wrote for looking inside my own models</td>
+</tr>
+<tr class="odd">
+<td>AI agents</td>
+<td>RAG and LLM agents. Agents that read code and must point at a real line for every claim, with a second agent that checks them.</td>
+</tr>
+<tr class="even">
+<td>Tools</td>
+<td>Git, GitHub Actions, Jupyter, Quarto, MLflow, Streamlit, Tree-sitter</td>
+</tr>
+</tbody>
+</table>
 
 
 </section>
 
 </main> <!-- /main -->
+<script type="module">
+  // The 3D background is decoration: load it after the page, and only where there is room to see it.
+  if (matchMedia('(min-width: 768px)').matches) {
+    const root = document.querySelector('meta[name="quarto:offset"]')?.content || './';
+    import(new URL(root + 'js/pixel-bg.js', document.baseURI).href);
+  }
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -356,7 +315,7 @@ ReLU boundary lab
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/pradhuman2022\.github\.io\/ml-journal\/");
+        var filterRegex = new RegExp("https:\/\/pradhuman2022\.github\.io\/");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the
@@ -790,7 +749,7 @@ ReLU boundary lab
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Built with Quarto. Code and notebooks are on <a href="https://github.com/pradhuman2022/ml-journal">GitHub</a>.</p>
+<p>Built with Quarto. Code and notebooks are on <a href="https://github.com/pradhuman2022/pradhuman2022.github.io">GitHub</a>.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;
